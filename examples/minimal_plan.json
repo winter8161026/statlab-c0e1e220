@@ -1,0 +1,70 @@
+{
+  "schema_version": "statlab-plan/1",
+  "case_id": "STATLAB-EXAMPLE-001",
+  "title": "StatLab 最小合成示例（非正式案例）",
+  "question": "在一个明确标注为合成示例的小型研究表中，比较 control 与 treated 的 score，并探索 score 与 baseline_score 的线性关联。",
+  "example": true,
+  "source": {
+    "type": "case_json",
+    "path": "records"
+  },
+  "variables": {
+    "group": {
+      "type": "categorical",
+      "label": "研究组",
+      "levels": [
+        "control",
+        "treated"
+      ]
+    },
+    "score": {
+      "type": "numeric",
+      "label": "评分",
+      "unit": "points"
+    },
+    "baseline_score": {
+      "type": "numeric",
+      "label": "基线评分",
+      "unit": "points"
+    }
+  },
+  "cleaning": {
+    "missing_codes": {
+      "score": [
+        -999
+      ]
+    },
+    "duplicates": {
+      "mode": "flag"
+    },
+    "outliers": {
+      "method": "iqr",
+      "multiplier": 1.5
+    }
+  },
+  "primary": {
+    "id": "primary",
+    "kind": "group_comparison",
+    "outcome": "score",
+    "group": "group"
+  },
+  "secondary": [
+    {
+      "id": "baseline_assoc",
+      "kind": "correlation",
+      "x": "baseline_score",
+      "y": "score",
+      "method": "auto"
+    }
+  ],
+  "options": {
+    "alpha": 0.05,
+    "confidence_level": 0.95,
+    "multiple_comparison": "holm",
+    "bootstrap": {
+      "enabled": true,
+      "n_resamples": 299,
+      "seed": 20261219
+    }
+  }
+}

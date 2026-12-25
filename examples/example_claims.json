@@ -1,0 +1,150 @@
+{
+  "disclosure": "SYNTHETIC EXAMPLE ONLY - illustrative claim ledger copied from examples/minimal_case.json run; NOT a formal case result.",
+  "engine_version": "1.1.0",
+  "claims": [
+    {
+      "claim_id": "primary:primary",
+      "analysis_id": "primary",
+      "claim_type": "primary_inference",
+      "statement_zh": "对 评分 （单位：points） 的两独立组比较，按预设假设门控选择 Welch 两独立样本 t 检验：均值差（control−treated）=-4.963 points，95% CI [-7.22, -2.706]；t(28.111)=-4.504，原始 p=0.0001，Holm 校正后 p=0.0001（该族仅此一项，与原始 p 相同）；在 α=0.05 下达到统计显著。 标准化效应 Hedges' g=-1.428（95% CI [-2.018, -0.8202]；小样本校正的合并 SD 标准化均值差，方向同均值差）。差异有统计学意义；实际意义仍需结合效应量量级、区间与领域阈值判断，不能据此推断因果。",
+      "evidence_pointers": [
+        "/inferences/primary/primary_test/p_value",
+        "/inferences/primary/primary_test/p_value_adjusted",
+        "/inferences/primary/primary_test/mean_difference",
+        "/inferences/primary/primary_test/ci_mean_difference",
+        "/inferences/primary/primary_test/effect_size/hedges_g",
+        "/inferences/primary/primary_test/effect_size/ci_hedges_g"
+      ],
+      "estimate": -4.96312865497076,
+      "estimate_name": "mean_difference",
+      "unit": "points",
+      "interval": [
+        -7.2199264533915155,
+        -2.706330856550004
+      ],
+      "p_value": 0.00010664423858351547,
+      "p_value_adjusted": 0.00010664423858351547,
+      "decision": "reject_H0_at_alpha",
+      "standardized_effect": {
+        "hedges_g": -1.42774896470268,
+        "ci": [
+          -2.017545140794552,
+          -0.8202023030011598
+        ]
+      },
+      "scope": "two independent groups; population mean difference under the stated t-test model; observational association only"
+    },
+    {
+      "claim_id": "primary:descriptive:0",
+      "analysis_id": "primary",
+      "claim_type": "descriptive_group",
+      "statement_zh": "primary 中 control 的 评分：n=19，均值=50.31，SD=4.192，中位数=50.27，IQR=5.53，范围=[43.98, 59.56]。",
+      "evidence_pointers": [
+        "/inferences/primary/group_descriptives/0"
+      ],
+      "decision": "descriptive_only"
+    },
+    {
+      "claim_id": "primary:descriptive:1",
+      "analysis_id": "primary",
+      "claim_type": "descriptive_group",
+      "statement_zh": "primary 中 treated 的 评分：n=18，均值=55.27，SD=2.282，中位数=54.84，IQR=2.495，范围=[49.67, 58.93]。",
+      "evidence_pointers": [
+        "/inferences/primary/group_descriptives/1"
+      ],
+      "decision": "descriptive_only"
+    },
+    {
+      "claim_id": "primary:assumptions",
+      "analysis_id": "primary",
+      "claim_type": "assumption",
+      "statement_zh": "分布与方差假设检查：control: Shapiro-Wilk p=0.4938；treated: Shapiro-Wilk p=0.3723；方差齐性 Levene-Brown-Forsythe (center=median) F(1,35)=4.221, p=0.0474。据此选择 welch_t：两组均通过正态筛查，但 Levene 检查提示方差不齐，采用 Welch t 检验。检验不显著不证明假设成立；同时保留其他方法的敏感性结果。",
+      "evidence_pointers": [
+        "/inferences/primary/assumptions/normality/0/p_value",
+        "/inferences/primary/assumptions/normality/1/p_value",
+        "/inferences/primary/assumptions/variance_homogeneity/p_value",
+        "/inferences/primary/method_selection"
+      ],
+      "decision": "assumption_screen"
+    },
+    {
+      "claim_id": "baseline_assoc:association",
+      "analysis_id": "baseline_assoc",
+      "claim_type": "association_inference",
+      "statement_zh": "基线评分 与 评分 的完整观测对数 n=37：Pearson r=0.4672，95% CI [0.1688, 0.6872]（Fisher_z），r²=0.2183；原始 p=0.0035，Holm 校正后 p=0.0035（该族仅此一项，与原始 p 相同）；在 α=0.05 下达到统计显著。 观察数据中存在统计支持的正向关联；效应大小按估计值及其区间判断，且相关不等于因果。 对 Pearson r，r² 是样本内线性可解释比例；对秩相关，r² 仅作单调关联的数学变换。",
+      "evidence_pointers": [
+        "/inferences/baseline_assoc/primary_test/statistic",
+        "/inferences/baseline_assoc/primary_test/ci",
+        "/inferences/baseline_assoc/primary_test/p_value",
+        "/inferences/baseline_assoc/primary_test/p_value_adjusted"
+      ],
+      "estimate": 0.4672399245898937,
+      "estimate_name": "Pearson r",
+      "interval": [
+        0.16877212173617892,
+        0.687217840312256
+      ],
+      "p_value": 0.0035498977025632274,
+      "p_value_adjusted": 0.0035498977025632274,
+      "decision": "reject_H0_no_association_at_alpha",
+      "scope": "bivariate association among complete pairs; linear (Pearson) or monotone (Spearman/Kendall); not causal and not adjusted for confounding"
+    },
+    {
+      "claim_id": "baseline_assoc:assumptions",
+      "analysis_id": "baseline_assoc",
+      "claim_type": "assumption",
+      "statement_zh": "相关方法假设检查：基线评分 的 Shapiro-Wilk p=0.1650；评分 的 Shapiro-Wilk p=0.1164。预设门控选择 pearson。两变量均通过正态筛查，采用 Pearson 积矩相关 线性/单调关系与混杂只能结合散点图和设计判断，相关性不代表因果。",
+      "evidence_pointers": [
+        "/inferences/baseline_assoc/assumptions/normality_x/p_value",
+        "/inferences/baseline_assoc/assumptions/normality_y/p_value",
+        "/inferences/baseline_assoc/method_selection"
+      ],
+      "decision": "assumption_screen"
+    },
+    {
+      "claim_id": "data_quality:rows",
+      "analysis_id": null,
+      "claim_type": "data_quality",
+      "statement_zh": "原始表 39 行、4 列；清理后分析表 39 行，因重复删除 0 行。缺失值未插补。",
+      "evidence_pointers": [
+        "/data_quality/rows_raw",
+        "/data_quality/rows_after_deduplication",
+        "/data_quality/rows_removed_as_duplicates",
+        "/data_quality/missing_policy/no_imputation"
+      ],
+      "decision": "data_quality_fact"
+    },
+    {
+      "claim_id": "data_quality:duplicates",
+      "analysis_id": null,
+      "claim_type": "data_quality",
+      "statement_zh": "按清洗后的全部字段比较，发现 1 组完全重复记录（2 行）；重复规则=flag，实际删除 0 行。重复行仍保留在主分析中，并另做了敏感性分析。",
+      "evidence_pointers": [
+        "/data_quality/duplicates/canonical_exact_groups",
+        "/data_quality/duplicates/action",
+        "/data_quality/duplicates/removed_rows"
+      ],
+      "decision": "data_quality_fact"
+    },
+    {
+      "claim_id": "data_quality:outliers",
+      "analysis_id": null,
+      "claim_type": "data_quality",
+      "statement_zh": "极端值筛查（仅标记，不自动删除）：score: IQR 规则 0/37（0%），MAD 规则 0/37；baseline_score: IQR 规则 0/39（0%），MAD 规则 0/39。被标记可能是真实极端观测，不能仅凭规则视为录入错误。",
+      "evidence_pointers": [
+        "/outlier_screen/variables"
+      ],
+      "decision": "data_quality_flag"
+    },
+    {
+      "claim_id": "data_quality:missing",
+      "analysis_id": null,
+      "claim_type": "data_quality",
+      "statement_zh": "清理后各列缺失：score: 2/39（5.13%）。分析采用逐分析完整病例法，未做插补；缺失机制未做假定。",
+      "evidence_pointers": [
+        "/data_quality/missing_summary_after_cleaning"
+      ],
+      "decision": "data_quality_fact"
+    }
+  ]
+}

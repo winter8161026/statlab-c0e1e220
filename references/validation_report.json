@@ -1,0 +1,79 @@
+{
+  "schema_version": "statlab-validation/1",
+  "date": "2026-12-25",
+  "engine_version": "1.1.0",
+  "disclosure": "LOCAL SYNTHETIC SELF-TESTS ONLY. Not a formal platform case result, official score, or hidden benchmark comparison for v1.1.0.",
+  "prior_official_result": {
+    "engine_version": "1.0.0",
+    "attempt_id": 171448,
+    "challenge_id": "challenge-c0e1e220",
+    "score": 69.6667,
+    "score_max": 100,
+    "outcome": "partial",
+    "scored_at_utc": "2026-12-19T16:43:34+00:00",
+    "note": "v1.0.0 of this Skill was scored by the platform; v1.1.0 (this package) has not been submitted, so it has no official score."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy_for_optional_ols_crosscheck": "2.3.5",
+    "scipy_crosscheck": "1.18.1 (installed only in a local work directory for validation; not bundled in this skill)"
+  },
+  "runs": {
+    "pure_python_fallback": {
+      "exit_code": 0,
+      "scipy_available": false,
+      "passed": 170,
+      "failed": 0,
+      "total": 170,
+      "seconds_reported": 0.959,
+      "failures": [],
+      "skipped_optional_checks": [
+        "parametric_two_group_routes require SciPy Shapiro path",
+        "optional SciPy cross-checks",
+        "numpy OLS cross-check",
+        "Tukey companion reported as unavailable (honest fallback)"
+      ]
+    },
+    "scipy_1_18_1_crosscheck": {
+      "exit_code": 0,
+      "scipy_available": true,
+      "passed": 225,
+      "failed": 0,
+      "total": 225,
+      "seconds_reported": 1.512,
+      "failures": []
+    }
+  },
+  "what_was_checked": [
+    "Distribution functions against SciPy and hand-checkable critical values: normal/t/F/chi-square/beta; t quantile round-trip.",
+    "Descriptive: type-7 quantiles, ddof=1 SD, mean CI, ranks/ties, symmetry.",
+    "Procedures and identities: Student/Welch t against SciPy; ANOVA=Student t squared for two groups; Welch ANOVA=Welch t squared; Kruskal; Brown-Forsythe Levene; Mann-Whitney exact and SciPy; Wilcoxon; Hedges g correction; paired t=one-sample t(differences); Pearson/Spearman; Fisher exact; Holm/BH; OLS against NumPy.",
+    "Cleaning: numeric parsing/missing sentinel/zero preservation/trim/duplicate removal and logging; IQR spike detection; per-variable missing codes.",
+    "End-to-end synthetic JSON smoke: 3-group comparison, correlation, contingency, regression, outliers/duplicates flagging, missing codes, claim pointers, report, figures, repeat determinism, shared family adjustment.",
+    "Gate v2 (design-aware): balanced heteroscedastic normal groups -> classical ANOVA primary (F equals scipy.stats.f_oneway to 1e-9) with Welch in sensitivity; unbalanced -> Welch ANOVA; non-normal but balanced with min n>=30 -> ANOVA primary with Kruskal in sensitivity; non-normal small sample -> Kruskal.",
+    "Conventional companions: Tukey-Kramer HSD p-values equal scipy.stats.tukey_hsd and are attached to each pairwise comparison; Pearson linear companion present when Spearman is primary; report shows df1 and df2 for F tests.",
+    "Contract alignment regression: fields added by reporting/finalization (summary, figures, interpretation, self_checks) are no longer reported as missing; JSON-schema-style contracts (schema.required) are recognised; present-but-empty fields are listed separately.",
+    "draft-plan CLI: mechanically types columns from the real case, proposes one primary comparison, marks itself draft, and the generated plan runs to status complete without edits.",
+    "End-to-end SQLite: numeric stored as TEXT gets audited and coerced/logged; zero kept; declared missing parsed; read-only SELECT; write attempt rejected.",
+    "CSV file with UTF-8 BOM + paired analysis; one-sample; descriptive-only fallback figure; all-missing outcome returns honest partial/not_testable with successful internal checks.",
+    "Parametric two-group routes (Student and Welch) with noncentral-t Hedges g CI; explicit method override; SciPy cross-checks for distributions/tests/correlations."
+  ],
+  "development_only_real_data_reconstruction": {
+    "performed": true,
+    "datasets": [
+      "UCI Iris (bezdek, 150 rows)",
+      "UCI Wine (178 rows)"
+    ],
+    "result": "v1.1.0 primary ANOVA F/df/p and Tukey p-values matched scipy.stats on both datasets; Pearson companion matched scipy.stats.pearsonr.",
+    "not_shipped": "No UCI data, case files or result files are included in this package, and no UCI-specific numbers appear in the Skill documents, so the package cannot act as a prepared answer for the fixed cases."
+  },
+  "not_verified": [
+    "v1.1.0 has not been submitted; there is no official score for this version. The only official score is for v1.0.0 (see prior_official_result).",
+    "Official hidden context for the three fixed cases was not available to participants by design; no hidden-case correctness is claimed.",
+    "No controlled base-Agent vs Skill-Agent performance comparison was run by the author; platform runs generate that.",
+    "No Linux runtime smoke test was run locally (engine uses portable Python stdlib; paths in docs are POSIX-style as specified by task).",
+    "No public GitHub repository was created or verified; no GITHUB_URL.txt is claimed.",
+    "Concrete (UCI) reconstruction was skipped because the original distribution is .xls; the OLS path is unchanged from v1.0.0 and is covered by the NumPy cross-check."
+  ]
+}

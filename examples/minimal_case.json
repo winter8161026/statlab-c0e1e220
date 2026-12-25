@@ -1,0 +1,257 @@
+{
+  "case_id": "STATLAB-EXAMPLE-001",
+  "title": "StatLab 最小合成示例（非正式案例）",
+  "question": "在一个明确标注为合成示例的小型研究表中，比较 control 与 treated 的 score，并探索 score 与 baseline_score 的线性关联。",
+  "disclaimer": "SYNTHETIC ILLUSTRATION ONLY — NOT a platform test case or official result.",
+  "output_contract": {
+    "required_fields": [
+      "case_id",
+      "summary",
+      "data_quality",
+      "descriptive_statistics",
+      "hypothesis_tests",
+      "effect_sizes",
+      "confidence_intervals",
+      "figures",
+      "interpretation",
+      "limitations",
+      "self_checks"
+    ]
+  },
+  "records": [
+    {
+      "record_id": "EX-001",
+      "group": "control",
+      "score": 55.15,
+      "baseline_score": 26.99
+    },
+    {
+      "record_id": "EX-002",
+      "group": "control",
+      "score": 55.8,
+      "baseline_score": 23.99
+    },
+    {
+      "record_id": "EX-003",
+      "group": "control",
+      "score": 50.27,
+      "baseline_score": 23.84
+    },
+    {
+      "record_id": "EX-004",
+      "group": "control",
+      "score": 46.94,
+      "baseline_score": 22.83
+    },
+    {
+      "record_id": "EX-005",
+      "group": "control",
+      "score": 45.63,
+      "baseline_score": 26.97
+    },
+    {
+      "record_id": "EX-006",
+      "group": "control",
+      "score": 50.13,
+      "baseline_score": 24.37
+    },
+    {
+      "record_id": "EX-007",
+      "group": "control",
+      "score": 45.91,
+      "baseline_score": 24.65
+    },
+    {
+      "record_id": "EX-008",
+      "group": "control",
+      "score": 44.25,
+      "baseline_score": 24.18
+    },
+    {
+      "record_id": "EX-009",
+      "group": "control",
+      "score": 50.8,
+      "baseline_score": 24.19
+    },
+    {
+      "record_id": "EX-010",
+      "group": "control",
+      "score": 50.53,
+      "baseline_score": 21.84
+    },
+    {
+      "record_id": "EX-011",
+      "group": "control",
+      "score": 52.19,
+      "baseline_score": 26.78
+    },
+    {
+      "record_id": "EX-012",
+      "group": "control",
+      "score": 46.34,
+      "baseline_score": 22.85
+    },
+    {
+      "record_id": "EX-013",
+      "group": "control",
+      "score": 50.02,
+      "baseline_score": 25.8
+    },
+    {
+      "record_id": "EX-014",
+      "group": "control",
+      "score": 49.74,
+      "baseline_score": 22.09
+    },
+    {
+      "record_id": "EX-015",
+      "group": "control",
+      "score": 43.98,
+      "baseline_score": 22.21
+    },
+    {
+      "record_id": "EX-016",
+      "group": "control",
+      "score": 52.15,
+      "baseline_score": 27.3
+    },
+    {
+      "record_id": "EX-017",
+      "group": "control",
+      "score": 51.28,
+      "baseline_score": 27.4
+    },
+    {
+      "record_id": "EX-018",
+      "group": "control",
+      "score": 59.56,
+      "baseline_score": 24.55
+    },
+    {
+      "record_id": "EX-019",
+      "group": "treated",
+      "score": 54.81,
+      "baseline_score": 23.3
+    },
+    {
+      "record_id": "EX-020",
+      "group": "treated",
+      "score": 53.42,
+      "baseline_score": 25.28
+    },
+    {
+      "record_id": "EX-021",
+      "group": "treated",
+      "score": 58.93,
+      "baseline_score": 28.04
+    },
+    {
+      "record_id": "EX-022",
+      "group": "treated",
+      "score": 54.8,
+      "baseline_score": 25.99
+    },
+    {
+      "record_id": "EX-023",
+      "group": "treated",
+      "score": 57.64,
+      "baseline_score": 26.96
+    },
+    {
+      "record_id": "EX-024",
+      "group": "treated",
+      "score": 52.54,
+      "baseline_score": 23.36
+    },
+    {
+      "record_id": "EX-025",
+      "group": "treated",
+      "score": 54.87,
+      "baseline_score": 26.77
+    },
+    {
+      "record_id": "EX-026",
+      "group": "treated",
+      "score": 58.1,
+      "baseline_score": 28.54
+    },
+    {
+      "record_id": "EX-027",
+      "group": "treated",
+      "score": 56.78,
+      "baseline_score": 25.41
+    },
+    {
+      "record_id": "EX-028",
+      "group": "treated",
+      "score": 54.51,
+      "baseline_score": 23.05
+    },
+    {
+      "record_id": "EX-029",
+      "group": "treated",
+      "score": 49.67,
+      "baseline_score": 23.05
+    },
+    {
+      "record_id": "EX-030",
+      "group": "treated",
+      "score": 55.78,
+      "baseline_score": 27.32
+    },
+    {
+      "record_id": "EX-031",
+      "group": "treated",
+      "score": 54.31,
+      "baseline_score": 22.46
+    },
+    {
+      "record_id": "EX-032",
+      "group": "treated",
+      "score": 56.88,
+      "baseline_score": 26.05
+    },
+    {
+      "record_id": "EX-033",
+      "group": "treated",
+      "score": 54.86,
+      "baseline_score": 23.93
+    },
+    {
+      "record_id": "EX-034",
+      "group": "treated",
+      "score": 58.35,
+      "baseline_score": 26.35
+    },
+    {
+      "record_id": "EX-035",
+      "group": "treated",
+      "score": 53.79,
+      "baseline_score": 25.01
+    },
+    {
+      "record_id": "EX-036",
+      "group": "treated",
+      "score": 54.81,
+      "baseline_score": 25.73
+    },
+    {
+      "record_id": "EX-037",
+      "group": "control",
+      "score": "NA",
+      "baseline_score": 24.1
+    },
+    {
+      "record_id": "EX-038",
+      "group": "treated",
+      "score": -999,
+      "baseline_score": 25.7
+    },
+    {
+      "record_id": "EX-001",
+      "group": "control",
+      "score": 55.15,
+      "baseline_score": 26.99
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "disclosure": "SYNTHETIC EXAMPLE ONLY. Real StatLab v1.1.0 output on examples/minimal_case.json; NOT a formal platform case, answer or score.",
+  "case_id": "STATLAB-EXAMPLE-001",
+  "status": "complete",
+  "key_findings": [
+    "对 评分 （单位：points） 的两独立组比较，按预设假设门控选择 Welch 两独立样本 t 检验：均值差（control−treated）=-4.963 points，95% CI [-7.22, -2.706]；t(28.111)=-4.504，原始 p=0.0001，Holm 校正后 p=0.0001（该族仅此一项，与原始 p 相同）；在 α=0.05 下达到统计显著。 标准化效应 Hedges' g=-1.428（95% CI [-2.018, -0.8202]；小样本校正的合并 SD 标准化均值差，方向同均值差）。差异有统计学意义；实际意义仍需结合效应量量级、区间与领域阈值判断，不能据此推断因果。"
+  ],
+  "primary": {
+    "method_selection": {
+      "policy": "auto_assumption_gate_v1",
+      "selected": "welch_t",
+      "direction": "control minus treated",
+      "selection_rule": "Gaussian groups with homogeneous variances -> Student; Gaussian with unequal variances/unbalanced -> Welch; otherwise Mann-Whitney"
+    },
+    "assumptions": {
+      "normality": [
+        {
+          "level": "control",
+          "n": 19,
+          "alpha": 0.05,
+          "method": "Shapiro-Wilk",
+          "statistic": 0.9558544079017128,
+          "p_value": 0.4937610564409909,
+          "normal_at_alpha": true,
+          "note": null,
+          "backend": "scipy 1.18.1"
+        },
+        {
+          "level": "treated",
+          "n": 18,
+          "alpha": 0.05,
+          "method": "Shapiro-Wilk",
+          "statistic": 0.9464696209619052,
+          "p_value": 0.37234909483270423,
+          "normal_at_alpha": true,
+          "note": null,
+          "backend": "scipy 1.18.1"
+        }
+      ],
+      "variance_homogeneity": {
+        "method": "Levene-Brown-Forsythe (center=median)",
+        "alpha": 0.05,
+        "statistic": 4.221105397116512,
+        "df1": 1,
+        "df2": 35,
+        "p_value": 0.04744994856932389,
+        "equal_variance_at_alpha": false
+      },
+      "normal_at_alpha_for_all_groups": true,
+      "equal_variance_at_alpha": false,
+      "alpha_normality": 0.05,
+      "alpha_variance": 0.05,
+      "method_rationale": "两组均通过正态筛查，但 Levene 检查提示方差不齐，采用 Welch t 检验"
+    },
+    "primary_test": {
+      "method": "Welch unequal-variance two-sample t-test",
+      "mean_difference": -4.96312865497076,
+      "ci_mean_difference": [
+        -7.2199264533915155,
+        -2.706330856550004
+      ],
+      "t": -4.50403975343554,
+      "df": 28.11056521033053,
+      "p_value": 0.00010664423858351547,
+      "p_value_adjusted": 0.00010664423858351547,
+      "adjustment_method": "Holm",
+      "family_size": 1,
+      "effect_size": {
+        "cohens_d": -1.4592822482254741,
+        "hedges_g": -1.42774896470268,
+        "hedges_j": 0.9783912374997096,
+        "pooled_sd": 3.4010751936481483,
+        "ci_cohens_d": [
+          -2.062104670878301,
+          -0.8383173024905625
+        ],
+        "ci_hedges_g": [
+          -2.017545140794552,
+          -0.8202023030011598
+        ],
+        "ci_method": "noncentral_t_inversion(95%)",
+        "direction": "first minus second divided by pooled SD (positive means first group higher)"
+      }
+    },
+    "group_descriptives": [
+      {
+        "level": "control",
+        "level_key": "control",
+        "n": 19,
+        "sum": 955.82,
+        "mean": 50.306315789473686,
+        "sd": 4.192046981456296,
+        "se_mean": 0.9617215346706693,
+        "min": 43.98,
+        "q1": 46.64,
+        "median": 50.27,
+        "q3": 52.17,
+        "max": 59.56,
+        "iqr": 5.530000000000001,
+        "range": 15.580000000000005,
+        "cv": 0.08333043109337493,
+        "skewness": 0.3676254359465637,
+        "excess_kurtosis": -0.1694807350950791,
+        "mean_ci_95": [
+          48.28581382070964,
+          52.32681775823773
+        ],
+        "outliers_iqr": {
+          "q1": 46.64,
+          "q3": 52.17,
+          "lower_fence": 38.345,
+          "upper_fence": 60.465,
+          "count": 0
+        }
+      },
+      {
+        "level": "treated",
+        "level_key": "treated",
+        "n": 18,
+        "sum": 994.85,
+        "mean": 55.269444444444446,
+        "sd": 2.282120974836972,
+        "se_mean": 0.5379010722650924,
+        "min": 49.67,
+        "q1": 54.36,
+        "median": 54.835,
+        "q3": 56.855000000000004,
+        "max": 58.93,
+        "iqr": 2.4950000000000045,
+        "range": 9.259999999999998,
+        "cv": 0.04129082529734683,
+        "skewness": -0.47422094384062424,
+        "excess_kurtosis": 0.818492656737603,
+        "mean_ci_95": [
+          54.13457238284631,
+          56.40431650604258
+        ],
+        "outliers_iqr": {
+          "q1": 54.36,
+          "q3": 56.855000000000004,
+          "lower_fence": 50.61749999999999,
+          "upper_fence": 60.59750000000001,
+          "count": 1
+        }
+      }
+    ],
+    "sensitivity": [
+      {
+        "label": "alternative_student_t",
+        "role": "sensitivity_not_primary",
+        "method": "Student pooled-variance two-sample t-test",
+        "p_value": 8.679105800697829e-05,
+        "statistic": -4.436612417682596,
+        "df": 35,
+        "effect_size": {
+          "cohens_d": -1.4592822482254741,
+          "hedges_g": -1.42774896470268,
+          "hedges_j": 0.9783912374997096,
+          "pooled_sd": 3.4010751936481483,
+          "ci_cohens_d": [
+            -2.062104670878301,
+            -0.8383173024905625
+          ],
+          "ci_hedges_g": [
+            -2.017545140794552,
+            -0.8202023030011598
+          ],
+          "ci_method": "noncentral_t_inversion(95%)",
+          "direction": "first minus second divided by pooled SD (positive means first group higher)"
+        },
+        "test_variant": null
+      },
+      {
+        "label": "alternative_mann_whitney",
+        "role": "sensitivity_not_primary",
+        "method": "Mann-Whitney U (Wilcoxon rank-sum)",
+        "p_value": 0.0008754874345985856,
+        "statistic": 61.0,
+        "df": null,
+        "effect_size": {
+          "rank_biserial": -0.6432748538011697,
+          "probability_superiority": 0.17836257309941517
+        },
+        "test_variant": "scipy_auto_asymptotic"
+      },
+      {
+        "label": "one_row_per_exact_duplicate_group",
+        "role": "sensitivity_not_primary",
+        "removed_row_ids": [
+          39
+        ],
+        "method": "Welch unequal-variance two-sample t-test",
+        "p_value": 7.240928519271435e-05,
+        "n1_after": 18,
+        "n2_after": 18,
+        "statistic": -4.694647137956585,
+        "effect_size": {
+          "cohens_d": -1.5648823793188615,
+          "hedges_g": -1.5300640284589289,
+          "hedges_j": 0.9777501802563028,
+          "pooled_sd": 3.343524274648443,
+          "ci_cohens_d": [
+            -2.1853716152924183,
+            -0.9247045459529192
+          ],
+          "ci_hedges_g": [
+            -2.1367474907791695,
+            -0.9041300364892894
+          ],
+          "ci_method": "noncentral_t_inversion(95%)",
+          "direction": "first minus second divided by pooled SD (positive means first group higher)"
+        },
+        "test_variant": null
+      }
+    ]
+  },
+  "secondary": {
+    "id": "baseline_assoc",
+    "method_selection": {
+      "policy": "auto_assumption_gate_v1",
+      "selected": "pearson",
+      "rationale": "两变量均通过正态筛查，采用 Pearson 积矩相关"
+    },
+    "statistic": 0.4672399245898937,
+    "ci": [
+      0.16877212173617892,
+      0.687217840312256
+    ],
+    "p_value": 0.0035498977025632274,
+    "p_value_adjusted": 0.0035498977025632274,
+    "companion_conventional": null
+  },
+  "data_quality_excerpt": {
+    "rows_raw": 39,
+    "rows_after_deduplication": 39,
+    "rows_removed_as_duplicates": 0,
+    "canonical_exact_groups": [
+      {
+        "row_ids": [
+          1,
+          39
+        ],
+        "count": 2,
+        "key": [
+          "record_id",
+          "group",
+          "score",
+          "baseline_score"
+        ],
+        "key_values": [
+          "str:EX-001",
+          "str:control",
+          "num:55.149999999999999",
+          "num:26.989999999999998"
+        ]
+      }
+    ],
+    "missing_summary_after_cleaning": {
+      "record_id": {
+        "n": 39,
+        "missing": 0,
+        "missing_percent": 0.0,
+        "raw_rows": 39
+      },
+      "group": {
+        "n": 39,
+        "missing": 0,
+        "missing_percent": 0.0,
+        "raw_rows": 39
+      },
+      "score": {
+        "n": 39,
+        "missing": 2,
+        "missing_percent": 5.128205128205129,
+        "raw_rows": 39
+      },
+      "baseline_score": {
+        "n": 39,
+        "missing": 0,
+        "missing_percent": 0.0,
+        "raw_rows": 39
+      }
+    },
+    "change_log": {
+      "path": "change_log.jsonl",
+      "total_changes": 2,
+      "counts_by_rule": {
+        "missing_code_declared_in_plan": 2
+      },
+      "counts_by_column": {
+        "score": 2
+      },
+      "examples": [
+        {
+          "row_id": 37,
+          "column": "score",
+          "from": "NA",
+          "to": null,
+          "rule": "missing_code_declared_in_plan",
+          "detail": "declared_or_standard_missing_token"
+        },
+        {
+          "row_id": 38,
+          "column": "score",
+          "from": -999,
+          "to": null,
+          "rule": "missing_code_declared_in_plan",
+          "detail": "declared_sentinel_code"
+        }
+      ]
+    }
+  },
+  "contract_alignment": {
+    "candidate_required_fields": [
+      "case_id",
+      "summary",
+      "data_quality",
+      "descriptive_statistics",
+      "hypothesis_tests",
+      "effect_sizes",
+      "confidence_intervals",
+      "figures",
+      "interpretation",
+      "limitations",
+      "self_checks"
+    ],
+    "present_top_level_fields": [
+      "case_id",
+      "summary",
+      "data_quality",
+      "descriptive_statistics",
+      "hypothesis_tests",
+      "effect_sizes",
+      "confidence_intervals",
+      "figures",
+      "interpretation",
+      "limitations",
+      "self_checks"
+    ],
+    "missing_top_level_fields": [],
+    "present_but_empty_fields": []
+  },
+  "self_checks": {
+    "passed_count": 10,
+    "total": 10,
+    "all_passed": true
+  },
+  "software": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "statistical_backend": "scipy where available; documented pure-Python fallback otherwise"
+  },
+  "note": "The excerpt is a convenience copy of selected fields. On a real case result.json is authoritative."
+}
