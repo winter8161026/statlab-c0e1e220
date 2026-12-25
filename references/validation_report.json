@@ -73,7 +73,7 @@
     "Official hidden context for the three fixed cases was not available to participants by design; no hidden-case correctness is claimed.",
     "No controlled base-Agent vs Skill-Agent performance comparison was run by the author; platform runs generate that.",
     "No Linux runtime smoke test was run locally (engine uses portable Python stdlib; paths in docs are POSIX-style as specified by task).",
-    "No public GitHub repository was created or verified; no GITHUB_URL.txt is claimed.",
+    "Public GitHub repository https://github.com/winter8161026/statlab-c0e1e220 was created and pushed on 2026-12-25 under user authorization; unauthenticated access to the repository page and raw SKILL.md was verified. GITHUB_URL.txt points to it; whether the public-link bonus is granted is decided by the platform.",
     "Concrete (UCI) reconstruction was skipped because the original distribution is .xls; the OLS path is unchanged from v1.0.0 and is covered by the NumPy cross-check."
   ]
 }

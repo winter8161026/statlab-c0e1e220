@@ -45,4 +45,4 @@ v1.0.0 的修订版（`statlab-plan/1`, `statlab-result/1` 不变）。动机：
 
 * 不做因果识别、复杂抽样、重复测量/混合模型、生存分析、加权/稳健回归、自动分类编码、等效性检验；不自动删除/盖帽极端值。
 * 纯 Python 后备用 Jarque–Bera 代替 Shapiro（n≥20）；不声称运行了不存在的 SciPy。
-* 未创建/验证公开 GitHub 仓库。v1.0.0 后于 2026-12-20 在用户授权下提交，官方成绩 69.6667/100（attempt 171448，partial）。
+* 公开 GitHub 仓库：https://github.com/winter8161026/statlab-c0e1e220（2026-12-25 在用户授权下创建并推送；以未登录访问验证仓库页与 `SKILL.md` 可读；`GITHUB_URL.txt` 指向该仓库与 `SKILL.md`，附加分由平台判定）。v1.0.0 后于 2026-12-20 在用户授权下提交，官方成绩 69.6667/100（attempt 171448，partial）。
